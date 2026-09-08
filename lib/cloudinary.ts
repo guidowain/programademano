@@ -109,6 +109,21 @@ const STATIC_PROGRAMS: Record<string, ProgramDetails> = {
       createStaticProgramPage("miamigayyo", 2, 1080, 3105),
     ],
   },
+  odesur: {
+    name: "ODESUR",
+    slug: "odesur",
+    ticketUrl: "",
+    source: "static",
+    pages: [
+      createStaticProgramPage("odesur", 1, 1080, 1920),
+      createStaticProgramPage("odesur", 2, 1080, 1920),
+      createStaticProgramPage("odesur", 3, 1080, 4657),
+      createStaticProgramPage("odesur", 4, 1080, 3299),
+      createStaticProgramPage("odesur", 5, 1080, 3647),
+      createStaticProgramPage("odesur", 6, 1080, 3647),
+      createStaticProgramPage("odesur", 7, 1080, 1920),
+    ],
+  },
 };
 
 type ProgramMetadata = {

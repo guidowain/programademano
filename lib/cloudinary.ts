@@ -27,6 +27,7 @@ export type ProgramSummary = {
 
 const CLOUDINARY_UPLOAD_MARKER = "/upload/";
 const PROGRAM_PAGE_WIDTH = 1080;
+const REMOVED_PROGRAM_SLUGS = new Set(["odesur", "miamigayyo"]);
 
 export type ProgramDetails = {
   name: string;
@@ -97,31 +98,6 @@ const STATIC_PROGRAMS: Record<string, ProgramDetails> = {
     pages: [
       createStaticProgramPage("lallamada", 1, 1080, 1920),
       createStaticProgramPage("lallamada", 2, 1080, 4911),
-    ],
-  },
-  miamigayyo: {
-    name: "Mi amiga y yo",
-    slug: "miamigayyo",
-    ticketUrl: "https://www.plateanet.com/obra/30531?obra=MI%20AMIGA%20Y%20YO&paso=inicio",
-    source: "static",
-    pages: [
-      createStaticProgramPage("miamigayyo", 1, 1080, 1920),
-      createStaticProgramPage("miamigayyo", 2, 1080, 3105),
-    ],
-  },
-  odesur: {
-    name: "ODESUR",
-    slug: "odesur",
-    ticketUrl: "",
-    source: "static",
-    pages: [
-      createStaticProgramPage("odesur", 1, 1080, 1920),
-      createStaticProgramPage("odesur", 2, 1080, 1920),
-      createStaticProgramPage("odesur", 3, 1080, 4657),
-      createStaticProgramPage("odesur", 4, 1080, 3299),
-      createStaticProgramPage("odesur", 5, 1080, 3647),
-      createStaticProgramPage("odesur", 6, 1080, 3647),
-      createStaticProgramPage("odesur", 7, 1080, 1920),
     ],
   },
 };
@@ -219,8 +195,11 @@ export async function listPrograms(): Promise<ProgramSummary[]> {
     });
 
     const folders = await api.sub_folders(PROGRAMAS_BASE_FOLDER);
+    const activeFolders = (folders.folders || []).filter(
+      (folder: { name: string }) => !REMOVED_PROGRAM_SLUGS.has(folder.name),
+    );
     const cloudinarySummaries = await Promise.all(
-      (folders.folders || []).map(async (folder: { name: string }) => {
+      activeFolders.map(async (folder: { name: string }) => {
         const staticProgram = STATIC_PROGRAMS[folder.name];
         if (staticProgram) {
           return getStaticProgramSummary(
@@ -336,6 +315,8 @@ export async function getProgramDetails(slug: string): Promise<ProgramDetails> {
 }
 
 export async function listProgramPages(slug: string): Promise<ProgramPage[]> {
+  if (REMOVED_PROGRAM_SLUGS.has(slug)) return [];
+
   const staticProgram = STATIC_PROGRAMS[slug];
   if (staticProgram) return staticProgram.pages;
 

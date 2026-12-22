@@ -43,17 +43,6 @@ export const EQUIPO: Credito[][] = [
   ],
 ];
 
-export const FIRMAS: [archivo: string, nombre: string, ancho: number, alto: number][] = [
-  ["valentin", "Valentín Zaninelli", 609, 342],
-  ["laura", "Laura Conforte", 564, 432],
-  ["silvia", "Silvia Luchetti", 764, 304],
-  ["lare", "Lare", 425, 266],
-  ["guada", "Guada Devoto", 766, 250],
-  ["diego", "Diego Castro", 482, 380],
-  ["joaquin", "Joaquín Reficco", 500, 280],
-  ["ema", "Ema Gimenez Zapiola", 712, 293],
-];
-
 // Staff del teatro: [puesto, nombres]. "//" separa como en el impreso.
 export const STAFF: [string, string][] = [
   ["Director", "Jon Goransky"],

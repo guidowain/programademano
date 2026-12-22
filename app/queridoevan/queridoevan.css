@@ -34,7 +34,7 @@
 .qe b, .qe h2, .qe dd { font-weight: 800; }
 .qe small { font-size: 0.72em; line-height: 0; }
 .qe a:focus-visible, .qe button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 4px; }
-.qe .marcas button:focus-visible { border-radius: calc(50 * var(--u)); }
+.qe .cierre button:focus-visible { border-radius: calc(50 * var(--u)); }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .solo-ancha { display: none !important; }
 
@@ -135,17 +135,7 @@
 .e-columna dd { font-size: calc(38.5 * var(--u)); line-height: calc(38.3 * var(--u)); letter-spacing: -0.0067em; }
 .e-columna dd span { white-space: nowrap; }
 
-.e-firmas { height: calc(1230 * var(--u)); }
-.firma { position: absolute; left: calc(var(--fx) * var(--u)); top: calc(var(--fy) * var(--u)); width: calc(var(--fw) * var(--u)); aspect-ratio: var(--w) / var(--h); rotate: var(--fr, 0deg); }
-.firma img { width: 100%; height: 100%; }
-.f-valentin { --fx: 205; --fy: 2268; --fw: 400; }
-.f-laura { --fx: 672; --fy: 2262; --fw: 305; }
-.f-silvia { --fx: 92; --fy: 2552; --fw: 455; }
-.f-lare { --fx: 668; --fy: 2560; --fw: 270; }
-.f-guada { --fx: 108; --fy: 2790; --fw: 470; }
-.f-diego { --fx: 612; --fy: 2790; --fw: 290; }
-.f-joaquin { --fx: 196; --fy: 3040; --fw: 360; }
-.f-ema { --fx: 585; --fy: 3090; --fw: 420; }
+.e-aire { height: calc(470 * var(--u)); }
 .e-legal { margin: 0 calc(60 * var(--u)); font-family: "QE Serif", Georgia, serif; font-weight: 300; font-size: calc(29 * var(--u)); line-height: 1.28; text-align: center; text-wrap: balance; }
 .e-legal b { font-family: "QE Proxima", sans-serif; letter-spacing: -0.05em; }
 .e-legal span { display: block; text-wrap: balance; }
@@ -221,7 +211,10 @@
 .tira .hoja { padding: calc(78 * var(--m)) calc(48 * var(--m)) calc(46 * var(--m)); }
 .tira ul { width: 100%; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; align-items: center; justify-items: center; row-gap: calc(26 * var(--m)); }
 .tira img { width: calc(var(--w) * var(--m)); }
-.recomendar { display: flex; justify-content: center; margin-top: calc(90 * var(--m)); }
+
+/* ---------- Cierre ---------- */
+.cierre { display: flex; justify-content: center; padding: calc(90 * var(--u)) 0 calc(110 * var(--u)); }
+.cierre .fondo { background-size: var(--punto) var(--punto), 100% 500%; background-position: 0 0, 0 100%; }
 .qe .program-recommend-button { width: calc(934 * var(--u)); min-height: calc(200 * var(--u)); gap: calc(8 * var(--u)); border-radius: calc(50 * var(--u)); color: var(--tinta); font-family: "QE Proxima", sans-serif; font-weight: 800; font-size: calc(46 * var(--u)); line-height: 1; letter-spacing: 0; transition: background-color .2s; }
 .qe .program-recommend-button span { font: italic 500 1em / 1.1 "QE Serif", Georgia, serif; text-transform: none; }
 .qe .program-recommend-button strong { font-size: 1.25em; font-weight: 800; letter-spacing: -0.045em; }
@@ -278,16 +271,7 @@
   .e-columna:first-child dl > div { grid-template-columns: calc(420 * var(--u)) 1fr; }
   .e-columna dt { font-size: calc(27 * var(--u)); }
   .e-columna dl > div + div { margin-top: calc(6 * var(--u)); }
-  .e-firmas { position: relative; width: calc(1290 * var(--e)); height: calc(500 * var(--e)); margin: calc(70 * var(--e)) auto calc(46 * var(--e)); }
-  .firma { left: calc(var(--dx) * 1%); top: calc(var(--dy) * 1%); width: calc(var(--fw) * 0.66 * var(--e)); }
-  .f-valentin { --dx: 9; --dy: 6; }
-  .f-laura { --dx: 34.5; --dy: 0; }
-  .f-silvia { --dx: 54; --dy: 9; }
-  .f-lare { --dx: 82; --dy: 6; }
-  .f-guada { --dx: 5; --dy: 58; }
-  .f-diego { --dx: 33.5; --dy: 48; }
-  .f-joaquin { --dx: 53; --dy: 55; }
-  .f-ema { --dx: 75; --dy: 58; }
+  .e-aire { position: relative; width: calc(1290 * var(--e)); height: calc(190 * var(--e)); margin: calc(46 * var(--e)) auto calc(40 * var(--e)); }
   .e-legal { font-size: clamp(12.5px, calc(15.5 * var(--e)), 18px); line-height: 1.45; }
 
   /* 4. todo el elenco en una fila, como la doble página del impreso */
@@ -338,7 +322,7 @@
   .columna { width: calc(453 * var(--m)); gap: calc(34 * var(--m)); }
   .tira { margin-top: calc(36 * var(--m)); }
   .tira ul { grid-template-columns: repeat(8, auto); }
-  .recomendar { margin-top: calc(56 * var(--e)); }
+  .cierre { padding: calc(64 * var(--e)) 0 calc(72 * var(--e)); }
   .qe .program-recommend-button { --u: calc(0.62 * var(--e)); width: calc(420 * var(--e)); min-height: calc(112 * var(--e)); }
 }
 

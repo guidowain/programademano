@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import ProgramRecommendButton from "@/components/ProgramRecommendButton";
 import ProgramViewTracker from "@/components/ProgramViewTracker";
 import { getProgramDetails } from "@/lib/cloudinary";
-import { ACOMPANAN, COLUMNAS, DIBUJOS, EQUIPO, FIRMAS, STAFF, TRAMOS, type Credito, type Tarjeta } from "./datos";
+import { ACOMPANAN, COLUMNAS, DIBUJOS, EQUIPO, STAFF, TRAMOS, type Credito, type Tarjeta } from "./datos";
 import Movimiento from "./Movimiento";
 import "./queridoevan.css";
 
@@ -83,28 +83,15 @@ export default async function QueridoEvanPage() {
       <Carta />
       <Equipo />
       <Elenco />
+      <Marcas />
       <Tecnologia />
       <Libro />
-      <section className="marcas" aria-label="Marcas que acompañan">
-        <div className="fondo fondo-marcas" />
-        <Tarjetas grupos={TRAMOS} clase="solo-angosta" />
-        <Tarjetas grupos={COLUMNAS} clase="solo-ancha" />
-        <div className="tarjeta tira" data-aparece>
-          <div className="hoja">
-            <Puntos />
-            <ul>
-              {ACOMPANAN.map(([archivo, nombre, w, h]) => (
-                <li key={archivo}><Logo archivo={archivo} nombre={nombre} w={w} h={h} /></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        {entradas ? (
-          <div className="recomendar">
-            <ProgramRecommendButton fallbackHref={`https://wa.me/?text=${encodeURIComponent(mensaje)}`} message={mensaje} name={NOMBRE} slug={SLUG} />
-          </div>
-        ) : null}
-      </section>
+      {entradas ? (
+        <section className="cierre" aria-label="Recomendar la obra">
+          <div className="fondo fondo-marcas" />
+          <ProgramRecommendButton fallbackHref={`https://wa.me/?text=${encodeURIComponent(mensaje)}`} message={mensaje} name={NOMBRE} slug={SLUG} />
+        </section>
+      ) : null}
     </main>
   );
 }
@@ -236,15 +223,10 @@ function Equipo() {
       </div>
       <Dibujo n="yeso" m={[124, 1587]} d={[6.5, 8.5, 1.1]} mueve="3,-3" />
       <Dibujo n="globo3" m={[905, 1847]} d={[90, 25, 1.1]} mueve="-3,3" />
-      <div className="e-firmas">
-        {FIRMAS.map(([archivo, nombre, w, h]) => (
-          <span key={archivo} className={`firma f-${archivo}`} style={{ "--w": w, "--h": h } as CSSProperties}>
-            <img data-dibujo={`${R}/dibujos/firma-${archivo}.svg`} alt={`Firma de ${nombre}`} width={w} height={h} />
-          </span>
-        ))}
-        <Dibujo n="asterisco3" m={[91, 2279]} d={[1.5, 2, 1.1]} />
-        <Dibujo n="arbol3" m={[935, 2845]} d={[96, 27, 1]} />
-        <Dibujo n="sol3" m={[93, 3296]} d={[1, 84, 1]} />
+      <div className="e-aire">
+        <Dibujo n="asterisco3" m={[91, 2279]} d={[9, 24, 1.1]} />
+        <Dibujo n="arbol3" m={[935, 2360]} d={[87, 12, 1.1]} />
+        <Dibujo n="sol3" m={[93, 2496]} d={[46.5, 26, 1]} />
       </div>
       <p className="e-legal" lang="en">
         <b>( DEAR EVAN HANSEN )</b> Originally Produced on Broadway By Stacey Mindich. <span>Originally presented by Arena Stage - July 9, 2015 to August 23, 2015.</span>{" "}
@@ -343,6 +325,26 @@ function Libro() {
       <svg className="l-onda" viewBox="0 0 1080 323" preserveAspectRatio="none" aria-hidden="true"><path d="M0 66C16 112 108 136 250 136 480 134 860 74 1080 0V323H0z" /></svg>
       <a className="l-web" href="https://www.kelediciones.com" target="_blank" rel="noopener">kelbooks.com</a>
       <img className="l-kel" src={`${R}/marcas/kel-libro.webp`} alt="KEL Books in English" width={881} height={527} loading="lazy" />
+    </section>
+  );
+}
+
+function Marcas() {
+  return (
+    <section className="marcas" aria-label="Marcas que acompañan">
+      <div className="fondo fondo-marcas" />
+      <Tarjetas grupos={TRAMOS} clase="solo-angosta" />
+      <Tarjetas grupos={COLUMNAS} clase="solo-ancha" />
+      <div className="tarjeta tira" data-aparece>
+        <div className="hoja">
+          <Puntos />
+          <ul>
+            {ACOMPANAN.map(([archivo, nombre, w, h]) => (
+              <li key={archivo}><Logo archivo={archivo} nombre={nombre} w={w} h={h} /></li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

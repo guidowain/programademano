@@ -42,6 +42,8 @@ Carpeta: programa-de-mano/miamigayyo
 
 Cloudinary queda como fuente de contenido para programas dinámicos creados desde el admin. Los programas de bajo cambio pueden alojarse como archivos estáticos en `public/programas/{slug}` y declararse en `STATIC_PROGRAMS`.
 
+`/queridoevan` es una página propia (`app/queridoevan/`), no un programa de imágenes: los textos están en `datos.ts`, los estilos en `queridoevan.css` y el movimiento en `Movimiento.tsx`. En `STATIC_PROGRAMS` figura solo para el admin, las métricas y el link de entradas. Los scripts que sacan los archivos del Illustrator están en el Drive de Querido Evan, `3. Editables/Programa/Digital/261222 Programa digital/Web/Kit/`.
+
 Carpeta base:
 
 ```text

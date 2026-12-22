@@ -100,6 +100,14 @@ const STATIC_PROGRAMS: Record<string, ProgramDetails> = {
       createStaticProgramPage("lallamada", 2, 1080, 4911),
     ],
   },
+  // La página es propia (app/queridoevan); acá solo figura para el admin y las métricas.
+  queridoevan: {
+    name: "Querido Evan",
+    slug: "queridoevan",
+    ticketUrl: "https://www.plateanet.com/obra/25857",
+    source: "static",
+    pages: [createStaticProgramPage("queridoevan", 1, 1080, 1920)],
+  },
 };
 
 type ProgramMetadata = {

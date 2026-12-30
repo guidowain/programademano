@@ -1,8 +1,14 @@
 import { SignJWT, jwtVerify } from "jose";
 
+// Sin valores de reserva: el repo es público. Si falta la variable, no entra nadie.
+function required(value: string | undefined, name: string) {
+  if (!value) throw new Error(`Falta la variable de entorno ${name}`);
+  return value;
+}
+
 function getSecret() {
   return new TextEncoder().encode(
-    process.env.JWT_SECRET || "programa-de-mano-change-this-secret",
+    required(process.env.JWT_SECRET, "JWT_SECRET"),
   );
 }
 
@@ -24,8 +30,8 @@ export async function verifyAdminToken(token: string) {
 }
 
 export function checkAdminCredentials(username: string, password: string) {
-  const validUsername = process.env.ADMIN_USERNAME || "admin";
-  const validPassword = process.env.ADMIN_PASSWORD || "programa2026";
+  const validUsername = required(process.env.ADMIN_USERNAME, "ADMIN_USERNAME");
+  const validPassword = required(process.env.ADMIN_PASSWORD, "ADMIN_PASSWORD");
 
   return username === validUsername && password === validPassword;
 }

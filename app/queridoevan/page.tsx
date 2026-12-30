@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import ProgramRecommendButton from "@/components/ProgramRecommendButton";
 import ProgramViewTracker from "@/components/ProgramViewTracker";
 import { getProgramDetails } from "@/lib/cloudinary";
-import { ACOMPANAN, COLUMNAS, DIBUJOS, EQUIPO, STAFF, TRAMOS, type Credito, type Tarjeta } from "./datos";
+import { ACOMPANAN, COLUMNAS, DIBUJOS, ELENCO, EQUIPO, GRACIAS, LABS, LABS_AREAS, STAFF, TRAMOS, type Credito, type Tarjeta } from "./datos";
 import Movimiento from "./Movimiento";
 import "./queridoevan.css";
 
@@ -207,26 +207,35 @@ function Equipo() {
         <h2 className="oculto">Elenco</h2>
         <Dibujo n="elenco" m={[460, 298]} fijo />
         <ul className="e-elenco">
-          <li>Valentín Zaninelli <span className="oculto">como Evan</span></li><li>Laura Conforte</li><li>Silvia Luchetti</li>
-          <li>Lare</li><li>Guada Devoto</li><li>Diego Castro</li>
-          <li>Joaquín Reficco</li><li>Ema Gimenez Zapiola</li>
+          {ELENCO.map(([nombre, personaje]) => <li key={nombre}>{nombre} <i>{`como ${personaje}`}</i></li>)}
         </ul>
-        <Dibujo n="comoevan" m={[102, 370]} fijo espera={700} />
         <h2 className="oculto">Equipo</h2>
-        <Dibujo n="equipo" m={[449, 571]} fijo />
+        <Dibujo n="equipo" m={[449, 701]} fijo />
       </header>
-      <Dibujo n="tachado" m={[104, 565]} d={[8, 23, 1]} mueve="3,-3" />
-      <Dibujo n="remera" m={[878, 682]} d={[84, 9, 1.15]} mueve="4,-4" />
+      <Dibujo n="tachado" m={[104, 695]} d={[9, 13, 1.1]} mueve="3,-3" />
+      <Dibujo n="remera" m={[878, 811]} d={[84, 9, 1.15]} mueve="4,-4" />
       <div className="e-creditos">
         <Creditos grupos={EQUIPO.slice(0, 1)} />
         <Creditos grupos={EQUIPO.slice(1)} />
       </div>
-      <Dibujo n="yeso" m={[124, 1587]} d={[6.5, 8.5, 1.1]} mueve="3,-3" />
-      <Dibujo n="globo3" m={[905, 1847]} d={[90, 25, 1.1]} mueve="-3,3" />
-      <div className="e-aire">
-        <Dibujo n="asterisco3" m={[91, 2279]} d={[9, 24, 1.1]} />
-        <Dibujo n="arbol3" m={[935, 2360]} d={[87, 12, 1.1]} />
-        <Dibujo n="sol3" m={[93, 2496]} d={[46.5, 26, 1]} />
+      <Dibujo n="yeso" m={[124, 1676]} d={[17.5, 51.6, 1.3]} mueve="3,-3" />
+      <Dibujo n="globo3" m={[905, 2146]} d={[87, 45.6, 1.1]} mueve="-3,3" />
+      <div className="e-gracias">
+        <Dibujo n="asterisco3" m={[91, 0]} d={[25.5, -6, 0.95]} />
+        <h2><i>Gracias por</i> <b>ENCONTRARNOS</b></h2>
+        <ul>{GRACIAS.map((nombre) => <li key={nombre}>{nombre}</li>)}</ul>
+      </div>
+      <div className="e-labs">
+        <h2>ASTERISCO LABS</h2>
+        <Creditos grupos={[LABS]} />
+        {LABS_AREAS.map(([area, creditos]) => (
+          <div className="e-area" key={area}>
+            <h3>{area}</h3>
+            <Creditos grupos={[creditos]} />
+          </div>
+        ))}
+        <Dibujo n="arbol3" m={[935, 109]} d={[80, 6, 1.1]} />
+        <Dibujo n="sol3" m={[93, 632]} d={[13, 8, 1]} />
       </div>
       <p className="e-legal" lang="en">
         <b>( DEAR EVAN HANSEN )</b> Originally Produced on Broadway By Stacey Mindich. <span>Originally presented by Arena Stage - July 9, 2015 to August 23, 2015.</span>{" "}

@@ -1,6 +1,14 @@
 // Textos del programa, tal como están en "261216 Diseño de programa digital.ai".
+// Ocho nombres van corregidos respecto del .ai (30/12/2026); la lista y las fuentes están en el registro de edición.
 
 export type Credito = [rol: string, ...nombres: string[]];
+
+// El centro de cada nombre, en px de mesa, está en el CSS (.e-elenco).
+export const ELENCO: [nombre: string, personaje: string][] = [
+  ["Valentín Zaninelli", "Evan"], ["Laura Conforte", "Heidi"], ["Silvia Luchetti", "Cynthia"],
+  ["Lare", "Connor"], ["Guada Devoto", "Zoe"], ["Diego Castro", "Larry"],
+  ["Joaquín Reficco", "Jared"], ["Ema Giménez Zapiola", "Alana"],
+];
 
 export const EQUIPO: Credito[][] = [
   [
@@ -10,7 +18,6 @@ export const EQUIPO: Credito[][] = [
     ["traducción y adaptación", "Pablo del Campo,", "Lily Ann Martin", "& Guido Balzaretti"],
     ["diseño y dirección audiovisual", "@drama.com.ar"],
     ["producción audiovisual", "Asterisco Labs"],
-    ["edición de video", "Pablo Azor"],
     ["producción técnica SASAMI", "Julián Andrés Gallardo"],
     ["diseño de sonido", "Gastón Briski"],
     ["diseño de sonido asociado", "Nahuel Delgado"],
@@ -18,7 +25,7 @@ export const EQUIPO: Credito[][] = [
     ["dirección técnica", "Juan Pozzo"],
     ["asistente de escenografía", "Romina Mengarelli"],
     ["asistente de vestuario", "La Polilla"],
-    ["asistente de dirección", "Marianela Dollera Albarracín"],
+    ["asistente de dirección", "Gere Borras"],
     ["asistentes de producción", "Eva Moreno", "& Felicitas Carman"],
   ],
   [
@@ -26,14 +33,19 @@ export const EQUIPO: Credito[][] = [
     ["batería", "Fabián Piacquadio"],
     ["bajo", "Gonzalo Fuertes"],
     ["guitarra", "Ezequiel Giráldez"],
-    ["cello", "Juani Ferraras"],
+    ["cello", "Juani Ferreras"],
+  ],
+  [
+    ["asistentes de escenario", "Alfonsina Jankowiec", "& Lupe Nuñez"],
+    ["vestidor", "Lucas Varela"],
+    ["operador de video", "Bianca Leveroni"],
   ],
   [["covers", "Tomás Vila", "& Felicitas Carman"]],
   [
     ["comunicación y diseño", "@drama.com.ar"],
     ["prensa", "Sol Tomaselli"],
     ["community manager", "Francesca Frelli"],
-    ["media planning", "The Content Land"],
+    ["medios", "The Content Land"],
     ["marketing", "Gaby Bonardi"],
   ],
   [
@@ -41,6 +53,49 @@ export const EQUIPO: Credito[][] = [
     ["producción tecnológica", "SASAMI/", "Sebastián Castro"],
     ["producción general", "Pablo del Campo &", "Estanislao Otero Valdez"],
   ],
+];
+
+// "Gracias por ENCONTRARNOS": en el celular van de a tres por renglón, como en el diseño.
+export const GRACIAS: string[] = [
+  "Sofía Morandi", "Lucía Galán", "Clara Alonso",
+  "Nelson Castro", "Nora Cárpena", "Nico Vázquez",
+  "Marilina Ross", "Germán Tripel", "Florencia Otero",
+  "Sebastián Manzoni", "Flor Ferrero", "Paula Reca",
+  "Gerónimo Rauch", "Darío Barassi", "Evitta Luna",
+  "Leticia Siciliani", "Gabriela Sabatini", "Cris Morena",
+  "Mora Bianchi", "Toti Spangenberg", 'Agustín "Rada" Aristarán',
+  "Elis García", "Lucas Spadafora", "Valeria Lynch",
+  "Facundo Arana", "Josefina Scaglione", "Fermín Bo (Ferbo)",
+  "Valeria Mazza", "Taína Gravier", "Francisco Cerúndolo",
+  "Momi Giardina", "Juli Castro", "Melania Lenoir",
+  "Silvina Moreno", "Franco Masini", "Griselda Siciliani",
+  "Cande Molfese", "Patricia Sosa", "Mario Massaccesi",
+  "Eliseo Barrionuevo", "Sandra Mihanovich", "Matías Mayer",
+  "Martín Ruiz", "Manuela del Campo", "Mariano Chiesa",
+  "Fer Dente", 'César "Banana" Pueyrredón', "Diego Topa",
+  "Gimena Accardi", "Sofía Pachano", "Vanesa Butera",
+  "Santi Talledo", "Máximo Meyer", "Julia Zenko",
+  "Rochi Hernández", "Guido Balzaretti", "Alan Madanes",
+  "Franco Valerga", "Mariel Percossi", "Mariano Condoluci",
+];
+
+export const LABS: Credito[] = [
+  ["CFO", "Agustina Carnevalini"],
+  ["coordinadora", "Karina Demchuk"],
+  ["supervisor creativo", "Nico Ferrando"],
+];
+export const LABS_AREAS: [area: string, creditos: Credito[]][] = [
+  ["Visuales", [
+    ["supervisión general de visuales", "Pablo Azor"],
+    ["coordinador", "Leon Terruzzi"],
+    ["supervisor AI", "Nico Ferrando"],
+    ["animación", "Mia Catalina", "& Robert Catalina"],
+  ]],
+  ["Video", [
+    ["creador video", "Nico Ferrando", "& Guido Spairani"],
+    ["editores", "Pablo Azor", "& Amalia Terruzzi"],
+    ["colaborador", "Mariano Crescionini"],
+  ]],
 ];
 
 // Staff del teatro: [puesto, nombres]. "//" separa como en el impreso.
@@ -53,7 +108,7 @@ export const STAFF: [string, string][] = [
   ["Sonidistas", "Pablo Abal, Ariel Mascali"],
   ["Boletería", "Agostina Buchino, Micaela Caetano, Mariano Di Napoli"],
   ["Jefa de Sala", "Luciana Calarota"],
-  ["Asistentes de Sala", "Patricia Aragonés, Macarena Chiodi, Leandro Ocanto, Daniel Rodríguez, Ayelen Salomon, Romina Sottosanti"],
+  ["Asistentes de Sala", "Patricia Aragonés, Macarena Chiodi, Leandro Ocanto, Daniel Rodríguez, Ayelén Salomón, Romina Sottosanti"],
   ["Sala Vip Encargada", "Marta Alim"],
   ["Staff", "Luciano Fato, Leila Giuffrida"],
   ["Mantenimiento", "Andrés Patiño, Gerardo Sosa, David Vargas"],
@@ -114,7 +169,7 @@ export const ACOMPANAN: [string, string, number, number][] = [
 // Medidas de cada dibujo (con los 6 px de aire que lleva el SVG de cada lado).
 export const DIBUJOS: Record<string, [number, number]> = {
   arbol: [113, 173], arbol3: [77, 123], arbol4: [60, 92], asterisco: [88, 105], asterisco3: [67, 79], asterisco4: [41, 42],
-  carita: [81, 97], carita4: [55, 63], cartel: [199, 96], comoevan: [337, 105], corazon4: [36, 32], corazonroto: [60, 47],
+  carita: [81, 97], carita4: [55, 63], cartel: [199, 96], corazon4: [36, 32], corazonroto: [60, 47],
   destello: [52, 63], elenco: [173, 66], equipo: [194, 77], flecha: [131, 76], garabato: [61, 54], globo: [109, 90],
   globo2: [109, 90], globo3: [84, 70], globo4: [64, 53], mariposa: [45, 46], nota: [110, 95], nota4: [34, 48],
   notas2: [85, 74], notas4: [45, 42], rayitas: [32, 37], remera: [139, 150], remera4: [70, 75], sol: [139, 164],

@@ -94,6 +94,15 @@ GOOGLE_ANALYTICS_REFRESH_TOKEN=
 
 Estas variables deben existir localmente y en Vercel.
 
+### Acceso al admin
+
+- No hay usuario, contraseña ni secreto por defecto. Si falta `ADMIN_USERNAME`, `ADMIN_PASSWORD` o `JWT_SECRET`, el admin no deja entrar a nadie y el log del servidor dice qué falta (`[auth] Admin cerrado: …`). El sitio público sigue andando.
+- `ADMIN_PASSWORD` tiene que tener al menos 12 caracteres y `JWT_SECRET` al menos 32 (`openssl rand -hex 32`).
+- Cambiar la contraseña, el secreto o el usuario cierra las sesiones abiertas.
+- Después de 5 intentos fallidos desde una misma IP hay que esperar (30 segundos, y cada vez más, hasta 1 hora). Con `KV_REST_API_URL` y `KV_REST_API_TOKEN` (Redis de Upstash) la cuenta se comparte entre instancias; sin eso queda en memoria de cada una.
+- La sesión es una cookie `HttpOnly`, `Secure` y `SameSite=Lax` que dura 7 días.
+- Tests: `npm test` (no salen a la red).
+
 ## Desarrollo
 
 ```bash

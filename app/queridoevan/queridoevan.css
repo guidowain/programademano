@@ -287,7 +287,7 @@
   .e-columna dl:nth-child(n) > div + div { margin-top: calc(6 * var(--u)); }
   .e-gracias, .e-labs { --u: calc(0.68 * var(--e)); width: calc(1290 * var(--e)); margin-inline: auto; }
   .e-gracias { margin-top: calc(84 * var(--e)); }
-  .e-gracias ul { width: calc(1117 * var(--e)); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 calc(40 * var(--u)); }
+  .e-gracias ul { width: calc(1185 * var(--e)); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 calc(40 * var(--u)); }
   .e-gracias li:nth-child(n) { margin: 0; }
   .e-gracias li:nth-child(n)::after { content: none; }
   .e-labs { display: grid; grid-template-columns: 1fr 1fr; margin-top: calc(72 * var(--e)); padding-bottom: calc(72 * var(--e)); }
